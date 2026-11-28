@@ -1,248 +1,68 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>X OPTIS TITAN v2.0 | Descarga Oficial</title>
-    <link rel="stylesheet" href="https://cloudflare.com">
-    <style>
-        :root {
-            --bg-dark: #07090e;
-            --card-dark: #111520;
-            --accent: #ef4444;
-            --accent-hover: #dc2626;
-            --discord: #5865F2;
-            --discord-hover: #4752c4;
-            --github: #1f242c;
-            --github-hover: #2d333b;
-            --text-light: #f8fafc;
-            --text-gray: #94a3b8;
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-        }
-
-        body {
-            background-color: var(--bg-dark);
-            color: var(--text-light);
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            background-image: radial-gradient(circle at top center, rgba(239, 68, 68, 0.12), transparent 55%);
-        }
-
-        header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 1.5rem 8%;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-        }
-
-        .brand {
-            font-size: 1.4rem;
-            font-weight: 900;
-            letter-spacing: 1.5px;
-            color: var(--text-light);
-            text-decoration: none;
-        }
-
-        .brand span {
-            color: var(--accent);
-        }
-
-        .hero {
-            text-align: center;
-            padding: 5rem 8% 3rem;
-            max-width: 850px;
-            margin: 0 auto;
-        }
-
-        .version-pill {
-            display: inline-block;
-            padding: 0.35rem 1rem;
-            border-radius: 999px;
-            background: rgba(239, 68, 68, 0.15);
-            border: 1px solid rgba(239, 68, 68, 0.4);
-            color: #fca5a5;
-            font-size: 0.85rem;
-            font-weight: 700;
-            letter-spacing: 1px;
-            margin-bottom: 1.5rem;
-        }
-
-        h1 {
-            font-size: 3.5rem;
-            font-weight: 900;
-            letter-spacing: -0.5px;
-            margin-bottom: 1rem;
-            text-transform: uppercase;
-        }
-
-        h1 span {
-            color: var(--accent);
-        }
-
-        .subtitle {
-            color: var(--text-gray);
-            font-size: 1.15rem;
-            max-width: 620px;
-            margin: 0 auto 2.5rem;
-            line-height: 1.6;
-        }
-
-        .actions {
-            display: flex;
-            justify-content: center;
-            gap: 1rem;
-            flex-wrap: wrap;
-        }
-
-        .btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.65rem;
-            padding: 1rem 2rem;
-            border-radius: 10px;
-            font-weight: 700;
-            font-size: 1rem;
-            text-decoration: none;
-            color: #ffffff;
-            transition: all 0.2s ease;
-        }
-
-        .btn:hover {
-            transform: translateY(-3px);
-        }
-
-        .btn-download {
-            background-color: var(--accent);
-            box-shadow: 0 8px 25px rgba(239, 68, 68, 0.35);
-        }
-
-        .btn-download:hover {
-            background-color: var(--accent-hover);
-        }
-
-        .btn-github {
-            background-color: var(--github);
-            border: 1px solid rgba(255, 255, 255, 0.12);
-        }
-
-        .btn-github:hover {
-            background-color: var(--github-hover);
-        }
-
-        .btn-discord {
-            background-color: var(--discord);
-            box-shadow: 0 8px 25px rgba(88, 101, 242, 0.3);
-        }
-
-        .btn-discord:hover {
-            background-color: var(--discord-hover);
-        }
-
-        .grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 1.5rem;
-            max-width: 1000px;
-            margin: 3rem auto;
-            padding: 0 8%;
-        }
-
-        .box {
-            background: var(--card-dark);
-            border: 1px solid rgba(255, 255, 255, 0.06);
-            padding: 1.8rem;
-            border-radius: 14px;
-        }
-
-        .box i {
-            color: var(--accent);
-            font-size: 1.5rem;
-            margin-bottom: 1rem;
-        }
-
-        .box h3 {
-            margin-bottom: 0.5rem;
-            font-size: 1.1rem;
-        }
-
-        .box p {
-            color: var(--text-gray);
-            font-size: 0.92rem;
-            line-height: 1.5;
-        }
-
-        footer {
-            text-align: center;
-            padding: 2rem;
-            color: var(--text-gray);
-            font-size: 0.85rem;
-            border-top: 1px solid rgba(255, 255, 255, 0.06);
-        }
-
-        @media (max-width: 600px) {
-            h1 { font-size: 2.3rem; }
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>X OPTIS TITAN v2.0 — Stealth Glass Edition</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
+    body { background: #0D1117; color: #F0F6FC; line-height: 1.6; }
+    nav { max-width: 1000px; margin: 18px auto; background: #161B22; border: 1px solid #30363D; border-radius: 16px; padding: 14px 26px; display: flex; justify-content: space-between; align-items: center; }
+    .logo { font-size: 1.25rem; font-weight: 800; color: #F0F6FC; }
+    .logo span { background: #1F2937; color: #2F81F7; font-size: 0.72rem; padding: 3px 9px; border-radius: 8px; margin-left: 6px; }
+    .btn-blue { text-decoration: none; font-weight: 700; font-size: 0.9rem; padding: 11px 22px; border-radius: 10px; display: inline-block; transition: 0.2s; background: #2F81F7; color: #FFFFFF; }
+    .btn-blue:hover { background: #1F6FEB; transform: translateY(-2px); }
+    .hero { text-align: center; padding: 70px 20px 50px; max-width: 840px; margin: 0 auto; }
+    .badge { display: inline-block; background: #161B22; border: 1px solid #30363D; color: #3FB950; padding: 5px 16px; border-radius: 20px; font-size: 0.82rem; font-weight: 700; margin-bottom: 18px; }
+    h1 { font-size: clamp(2.1rem, 5vw, 3.3rem); font-weight: 900; line-height: 1.15; margin-bottom: 16px; }
+    h1 span { color: #2F81F7; }
+    .hero p { color: #8B949E; font-size: 1.08rem; margin-bottom: 32px; }
+    section { max-width: 1000px; margin: 0 auto 60px; padding: 0 20px; }
+    h2 { text-align: center; font-size: 1.75rem; font-weight: 800; margin-bottom: 24px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+    .glass-card { background: #161B22; border: 1px solid #30363D; border-radius: 16px; padding: 22px; transition: 0.2s; }
+    .glass-card:hover { border-color: #2F81F7; transform: translateY(-3px); }
+    .glass-card h3 { color: #F0F6FC; margin-bottom: 6px; font-size: 1.08rem; }
+    .glass-card p { color: #8B949E; font-size: 0.9rem; }
+    .notice { background: #161B22; border: 1px solid #D29922; border-radius: 14px; padding: 16px 22px; color: #E3B341; margin-top: 22px; font-size: 0.9rem; }
+    footer { text-align: center; padding: 30px; border-top: 1px solid #30363D; color: #8B949E; font-size: 0.88rem; }
+  </style>
 </head>
 <body>
+  <nav>
+    <div class="logo">X OPTIS TITAN <span>v2.0 PRO</span></div>
+    <a href="https://github.com" class="btn-blue" download>⬇ Descargar v2.0</a>
+  </nav>
 
-    <header>
-        <a href="#" class="brand"><span>X</span> OPTIS TITAN</a>
-        <span style="color: var(--text-gray); font-size: 0.9rem; font-weight: 600;">v2.0</span>
-    </header>
+  <div class="hero">
+    <div class="badge">● NUEVA ACTUALIZACIÓN v2.0 • STEALTH GLASS ENGINE</div>
+    <h1>Rendimiento extremo con diseño <span>Stealth Glass</span></h1>
+    <p>Interfaz totalmente renovada con interruptores inteligentes, Overlay HUD en vivo, medidor de Ping en tiempo real y optimización profunda para AMD, NVIDIA y FiveM.</p>
+    <a href="https://github.com" class="btn-blue" style="padding:15px 36px; font-size:1.05rem;" download>🚀 Descargar Setup v2.0 Gratis</a>
+  </div>
 
-    <main>
-        <section class="hero">
-            <div class="version-pill">RELEASE v2.0</div>
-            <h1><span>X</span> OPTIS TITAN v2.0</h1>
-            <p class="subtitle">Potencia máxima, cero latencia y control total. Descarga la última versión directamente desde GitHub o únete a nuestra comunidad en Discord.</p>
+  <section>
+    <h2>Novedades de la versión 2.0</h2>
+    <div class="grid">
+      <div class="glass-card"><h3>🎛️ Switches Inteligentes</h3><p>Activa o desactiva cada optimización con interruptores modernos estilo Windows 11 Pro.</p></div>
+      <div class="glass-card"><h3>📊 Overlay HUD en Vivo</h3><p>Muestra FPS, Temperatura (°C), uso de CPU y RAM encima de tus juegos.</p></div>
+      <div class="glass-card"><h3>📡 Test de Ping en Tiempo Real</h3><p>Monitorea tu latencia en milisegundos (ms) directamente desde la barra superior.</p></div>
+      <div class="glass-card"><h3>⚡ 3 Perfiles de 1 Clic</h3><p>Cambia al instante entre Perfil Gaming, Perfil Trabajo o Modo Silencioso.</p></div>
+      <div class="glass-card"><h3>🔴 AMD & 🟢 NVIDIA Boost</h3><p>Desactiva Core Parking de Ryzen, limpia DxCache/GLCache y corrige el parpadeo MPO.</p></div>
+      <div class="glass-card"><h3>🏎️ FiveM & Kill Bloat</h3><p>Limpia caché de servidores FiveM y cierra OneDrive, Edge, Cortana y Widgets.</p></div>
+    </div>
+  </section>
 
-                        <div class="actions">
-               <a href="./X_OPTIS_TITAN_Setup.exe" class="btn btn-download" download>
+  <section>
+    <h2>¿Cómo instalar la v2.0?</h2>
+    <div class="grid">
+      <div class="glass-card"><h3>1. Descarga el Instalador</h3><p>Haz clic en <b>Descargar Setup v2.0 Gratis</b> arriba para bajar el archivo oficial.</p></div>
+      <div class="glass-card"><h3>2. Instala en tu PC</h3><p>Ejecuta <code>X_OPTIS_TITAN_v2_Setup.exe</code>, selecciona tu idioma y dale a <b>Instalar</b>.</p></div>
+      <div class="glass-card"><h3>3. ¡Listo para jugar!</h3><p>Abre <b>X OPTIS TITAN v2</b> desde tu Escritorio y presiona <b>Optimizar Ahora</b>.</p></div>
+    </div>
+    <div class="notice">💡 <b>Nota de Windows SmartScreen:</b> Si Windows muestra una ventana azul de protección la primera vez, haz clic en <b>"Más información"</b> y luego en <b>"Ejecutar de todas formas"</b>.</div>
+  </section>
 
-                    <i class="fas fa-download"></i> Descargar v2.0
-                </a>https://alejandroabreu201444-cmyk.github.io/x-optis-titan/
-                <a href="https://github.com" target="_blank" class="btn btn-github">
-                    <i class="fab fa-github"></i> GitHub
-                </a>https://discord.gg/vRaKECWSq
-                <a href="https://discord.gg" target="_blank" class="btn btn-discord">
-                    <i class="fab fa-discord"></i> Discord
-                </a>
-            </div>
-
-        </section>
-
-        <section class="grid">
-            <div class="box">
-                <i class="fas fa-bolt"></i>
-                <h3>Rendimiento Extremo</h3>
-                <p>Optimización profunda para exprimir cada recurso sin procesos basura en segundo plano.</p>
-            </div>
-            <div class="box">
-                <i class="fas fa-shield-alt"></i>
-                <h3>Seguro y Transparente</h3>
-                <p>Proyecto alojado en GitHub para que puedas revisar las versiones y actualizaciones oficiales.</p>
-            </div>
-            <div class="box">
-                <i class="fas fa-users"></i>
-                <h3>Comunidad Activa</h3>
-                <p>Soporte directo, novedades y configuraciones compartidas en nuestro servidor de Discord.</p>
-            </div>
-        </section>
-    </main>
-
-    <footer>
-        &copy; 2026 X OPTIS TITAN v2.0 — Todos los derechos reservados.
-    </footer>
-
+  <footer>© 2026 <b>X OPTIS TITAN</b> — Stealth Glass Edition v2.0.</footer>
 </body>
 </html>
