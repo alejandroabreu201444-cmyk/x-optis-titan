@@ -1,78 +1,114 @@
-<!DOCTYPE html>
-<html lang="es">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>X OPTIS TITAN v2.0 — Stealth Glass Edition</title>
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
-    body { background: #0D1117; color: #F0F6FC; line-height: 1.6; }
-    nav { max-width: 1000px; margin: 18px auto; background: #161B22; border: 1px solid #30363D; border-radius: 16px; padding: 14px 26px; display: flex; justify-content: space-between; align-items: center; }
-    .logo { font-size: 1.25rem; font-weight: 800; color: #F0F6FC; }
-    .logo span { background: #1F2937; color: #2F81F7; font-size: 0.72rem; padding: 3px 9px; border-radius: 8px; margin-left: 6px; }
-    .btn { text-decoration: none; font-weight: 700; font-size: 0.9rem; padding: 11px 22px; border-radius: 10px; display: inline-block; transition: 0.2s; }
-    .btn-blue { background: #2F81F7; color: #FFFFFF; }
-    .btn-blue:hover { background: #1F6FEB; transform: translateY(-2px); }
-    .btn-discord { background: #5865F2; color: #FFFFFF; }
-    .btn-discord:hover { background: #4752C4; transform: translateY(-2px); }
-    .hero { text-align: center; padding: 65px 20px 45px; max-width: 840px; margin: 0 auto; }
-    .badge { display: inline-block; background: #161B22; border: 1px solid #30363D; color: #3FB950; padding: 5px 16px; border-radius: 20px; font-size: 0.82rem; font-weight: 700; margin-bottom: 18px; }
-    h1 { font-size: clamp(2.1rem, 5vw, 3.3rem); font-weight: 900; line-height: 1.15; margin-bottom: 16px; }
-    h1 span { color: #2F81F7; }
-    .hero p { color: #8B949E; font-size: 1.08rem; margin-bottom: 30px; }
-    .hero-btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
-    section { max-width: 1000px; margin: 0 auto 60px; padding: 0 20px; }
-    h2 { text-align: center; font-size: 1.75rem; font-weight: 800; margin-bottom: 24px; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
-    .glass-card { background: #161B22; border: 1px solid #30363D; border-radius: 16px; padding: 22px; transition: 0.2s; }
-    .glass-card:hover { border-color: #2F81F7; transform: translateY(-3px); }
-    .glass-card h3 { color: #F0F6FC; margin-bottom: 6px; font-size: 1.08rem; }
-    .glass-card p { color: #8B949E; font-size: 0.9rem; }
-    .notice { background: #161B22; border: 1px solid #D29922; border-radius: 14px; padding: 16px 22px; color: #E3B341; margin-top: 22px; font-size: 0.9rem; }
-    footer { text-align: center; padding: 30px; border-top: 1px solid #30363D; color: #8B949E; font-size: 0.88rem; }
-  </style>
-</head>
-<body>
-  <nav>
-    <div class="logo">X OPTIS TITAN <span>v2.0 PRO</span></div>
-    <div>
-      <a href="https://discord.gg" target="_blank" class="btn btn-discord" style="margin-right:8px;">💬 Discord</a>
-      <a href="#descargar" class="btn btn-blue">⬇ Descargar v2.0</a>
-    </div>
-  </nav>
+import ctypes
+import os
+import re
+import shutil
+import subprocess
+import tempfile
+import threading
+import time
+import webbrowser
+import customtkinter as ctk
+import psutil
 
-  <div class="hero" id="descargar">
-    <div class="badge">● NUEVA ACTUALIZACIÓN v2.0 • STEALTH GLASS ENGINE</div>
-    <h1>Rendimiento extremo con diseño <span>Stealth Glass</span></h1>
-    <p>Interfaz totalmente renovada con interruptores inteligentes, medidor de Ping en tiempo real, perfiles rápidos y optimización profunda para AMD, NVIDIA y FiveM.</p>
-    <div class="hero-btns">
-      <a href="https://www.mediafire.com/file/75wshu6qqu4pngb/X_OPTIS_TITAN_v2_Setup.exe/file" class="btn btn-blue" style="padding:14px 32px; font-size:1.02rem;">🚀 Descargar Setup v2.0 Gratis</a>
-      <a href="https://discord.gg/vRaKECWSq" target="_blank" class="btn btn-discord" style="padding:14px 28px; font-size:1.02rem;">💬 Soporte Oficial</a>
-    </div>
-  </div>
+ctk.set_appearance_mode("dark")
+ctk.set_default_color_theme("blue")
 
-  <section>
-    <h2>Novedades de la versión 2.0</h2>
-    <div class="grid">
-      <div class="glass-card"><h3>🎛️ Switches Inteligentes</h3><p>Activa o desactiva cada optimización con interruptores modernos estilo Windows 11 Pro.</p></div>
-      <div class="glass-card"><h3>📡 Test de Ping en Vivo</h3><p>Monitorea tu latencia en milisegundos (ms) directamente desde la barra superior.</p></div>
-      <div class="glass-card"><h3>⚡ 3 Perfiles de 1 Clic</h3><p>Cambia al instante entre Perfil Gaming, Perfil Trabajo o Modo Silencioso.</p></div>
-      <div class="glass-card"><h3>🔴 AMD & 🟢 NVIDIA Boost</h3><p>Desactiva Core Parking de Ryzen, limpia DxCache/GLCache y corrige el parpadeo MPO.</p></div>
-      <div class="glass-card"><h3>🏎️ FiveM & Kill Bloat</h3><p>Limpia caché de servidores FiveM y cierra OneDrive, Edge, Cortana y Widgets.</p></div>
-      <div class="glass-card"><h3>🌍 5 Idiomas Integrados</h3><p>Disponible en Español, Inglés, Ruso, Alemán y Chino en tiempo real.</p></div>
-    </div>
-  </section>
+APP_VERSION = "2.0"
+DISCORD_URL = "https://discord.gg"
+RELEASE_URL = (
+    "https://github.com/alejandroabreu201444-cmyk/x-optis-titan/releases/tag/v2.0"
+)
 
-  <section>
-    <h2>¿Cómo instalar la v2.0?</h2>
-    <div class="grid">
-      <div class="glass-card"><h3>1. Descarga el Instalador</h3><p>Haz clic en <b>Descargar Setup v2.0 Gratis</b> arriba para bajar el archivo oficial.</p></div>
-      <div class="glass-card"><h3>2. Instala en tu PC</h3><p>Ejecuta <code>X_OPTIS_TITAN_v2_Setup.exe</code>, selecciona tu idioma y dale a <b>Instalar</b>.</p></div>
-      <div class="glass-card"><h3>3. ¡Listo para jugar!</h3><p>Abre <b>X OPTIS TITAN v2</b> desde tu Escritorio y presiona <b>Optimizar Ahora</b>.</p></div>
-    </div>
-    <div class="notice">💡 <b>Nota de Windows SmartScreen:</b> Si Windows muestra una ventana azul de protección la primera vez, haz clic en <b>"Más información"</b> y luego en <b>"Ejecutar de todas formas"</b>.</div>
-  </section>
+LANG_DATA = {
+    "Español": {
+        "ready": "Sistema listo • Stealth Glass Engine v2.0",
+        "tab_home": "Inicio y Perfiles",
+        "tab_gaming": "Gaming & FPS",
+        "tab_gpu": "AMD & NVIDIA",
+        "tab_clean": "Limpieza & Red",
+        "tab_sys": "Sistema & Discord",
+        "prof_game": "🎮 Perfil Gaming",
+        "prof_work": "💼 Perfil Trabajo",
+        "prof_quiet": "🌙 Modo Silencioso",
+        "master_title": "Optimización Inteligente Stealth",
+        "master_sub": (
+            "Purga memoria RAM, cierra procesos inactivos y refresca DNS en un"
+            " toque."
+        ),
+        "master_btn": "Optimizar Ahora",
+        "discord_btn": "Discord",
+        "join_btn": "Unirse al Servidor",
+        "upd_btn": "Ver Actualizaciones",
+    },
+    "English": {
+        "ready": "System ready • Stealth Glass Engine v2.0",
+        "tab_home": "Home & Profiles",
+        "tab_gaming": "Gaming & FPS",
+        "tab_gpu": "AMD & NVIDIA",
+        "tab_clean": "Cleaner & Network",
+        "tab_sys": "System & Discord",
+        "prof_game": "🎮 Gaming Profile",
+        "prof_work": "💼 Work Profile",
+        "prof_quiet": "🌙 Quiet Mode",
+        "master_title": "Stealth Smart Optimization",
+        "master_sub": (
+            "Purge standby RAM, close idle bloat and flush DNS in one click."
+        ),
+        "master_btn": "Optimize Now",
+        "discord_btn": "Discord",
+        "join_btn": "Join Server",
+        "upd_btn": "Check Updates",
+    },
+    "Русский": {
+        "ready": "Система готова • Stealth Glass Engine v2.0",
+        "tab_home": "Главная и Профили",
+        "tab_gaming": "Игры и FPS",
+        "tab_gpu": "AMD и NVIDIA",
+        "tab_clean": "Очистка и Сеть",
+        "tab_sys": "Система и Discord",
+        "prof_game": "🎮 Игровой профиль",
+        "prof_work": "💼 Рабочий профиль",
+        "prof_quiet": "🌙 Тихий режим",
+        "master_title": "Умная оптимизация Stealth",
+        "master_sub": "Очистка RAM, закрытие фоновых задач и сброс DNS.",
+        "master_btn": "Оптимизировать",
+        "discord_btn": "Discord",
+        "join_btn": "Войти",
+        "upd_btn": "Обновления",
+    },
+    "Deutsch": {
+        "ready": "System bereit • Stealth Glass Engine v2.0",
+        "tab_home": "Start & Profile",
+        "tab_gaming": "Gaming & FPS",
+        "tab_gpu": "AMD & NVIDIA",
+        "tab_clean": "Reinigung & Netz",
+        "tab_sys": "System & Discord",
+        "prof_game": "🎮 Gaming-Profil",
+        "prof_work": "💼 Arbeits-Profil",
+        "prof_quiet": "🌙 Leise-Modus",
+        "master_title": "Stealth Smart-Optimierung",
+        "master_sub": "RAM bereinigen, Hintergrundprozesse stoppen & DNS leeren.",
+        "master_btn": "Jetzt optimieren",
+        "discord_btn": "Discord",
+        "join_btn": "Beitreten",
+        "upd_btn": "Updates prüfen",
+    },
+    "中文": {
+        "ready": "系统就绪 • Stealth Glass Engine v2.0",
+        "tab_home": "主页与模式",
+        "tab_gaming": "游戏与帧率",
+        "tab_gpu": "AMD 与 NVIDIA",
+        "tab_clean": "清理与网络",
+        "tab_sys": "系统与 Discord",
+        "prof_game": "🎮 游戏模式",
+        "prof_work": "💼 办公模式",
+        "prof_quiet": "🌙 静音省电",
+        "master_title": "Stealth 智能一键优化",
+        "master_sub": "清理内存、关闭后台冗余进程并刷新 DNS。",
+        "master_btn": "立即优化",
+        "discord_btn": "Discord",
+        "join_btn": "加入服务器",
+        "upd_btn": "检查更新",
+    },
+}
 
-  <footer>© 2026 <b>X OPTIS TITAN</b> — Stealth Glass Edition v2.0.</footer>
-</body>
-</html>
